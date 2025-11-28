@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24128" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24063"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--View Controller-->
+        <scene sceneID="tne-QT-ifu">
+            <objects>
+                <viewController id="BYZ-38-t0r" customClass="ViewController" customModule="Day20BMICalculator" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillProportionally" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="rX1-Nj-Qjr">
+                                <rect key="frame" x="0.0" y="168" width="393" height="532.66666666666663"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" alignment="top" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="FMR-j3-bLo">
+                                        <rect key="frame" x="10" y="0.0" width="373" height="40"/>
+                                        <subviews>
+                                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Enter height (cm)" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="29c-he-O87">
+                                                <rect key="frame" x="0.0" y="0.0" width="176.66666666666666" height="34"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <textInputTraits key="textInputTraits"/>
+                                            </textField>
+                                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Enter weight (kg)" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="dYc-gm-KRE">
+                                                <rect key="frame" x="196.66666666666663" y="0.0" width="176.33333333333337" height="34"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <textInputTraits key="textInputTraits"/>
+                                            </textField>
+                                        </subviews>
+                                    </stackView>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="K6A-nq-LpV">
+                                        <rect key="frame" x="30" y="40.000000000000014" width="333" height="206.33333333333337"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain" title="CALCULATE BMI"/>
+                                        <connections>
+                                            <action selector="calculateBMI:" destination="BYZ-38-t0r" eventType="touchUpInside" id="mrN-Zd-Vhw"/>
+                                        </connections>
+                                    </button>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your BMI" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Zke-yn-mqn">
+                                        <rect key="frame" x="10" y="246.33333333333337" width="373" height="286.33333333333326"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstAttribute="trailing" secondItem="K6A-nq-LpV" secondAttribute="trailing" constant="30" id="IjL-Ne-juX"/>
+                                    <constraint firstItem="Zke-yn-mqn" firstAttribute="leading" secondItem="rX1-Nj-Qjr" secondAttribute="leading" constant="10" id="JZH-8I-hYq"/>
+                                    <constraint firstAttribute="trailing" secondItem="Zke-yn-mqn" secondAttribute="trailing" constant="10" id="LzC-Wb-0iX"/>
+                                    <constraint firstItem="K6A-nq-LpV" firstAttribute="leading" secondItem="rX1-Nj-Qjr" secondAttribute="leading" constant="30" id="PXh-DS-0Jd"/>
+                                    <constraint firstItem="FMR-j3-bLo" firstAttribute="leading" secondItem="rX1-Nj-Qjr" secondAttribute="leading" constant="10" id="nbq-hg-EsP"/>
+                                    <constraint firstAttribute="trailing" secondItem="FMR-j3-bLo" secondAttribute="trailing" constant="10" id="q5v-cU-rGU"/>
+                                    <constraint firstItem="K6A-nq-LpV" firstAttribute="top" secondItem="rX1-Nj-Qjr" secondAttribute="top" constant="40" id="qOZ-Dy-7fz"/>
+                                </constraints>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="rX1-Nj-Qjr" secondAttribute="trailing" id="SHl-G6-81g"/>
+                            <constraint firstItem="rX1-Nj-Qjr" firstAttribute="height" secondItem="6Tk-OE-BBY" secondAttribute="height" multiplier="0.8" id="cZt-8C-iJ2"/>
+                            <constraint firstItem="rX1-Nj-Qjr" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="l1Q-Fn-Q2d"/>
+                            <constraint firstItem="rX1-Nj-Qjr" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="50" id="q6T-0f-7gy"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="heightTextField" destination="29c-he-O87" id="I1I-ga-kt6"/>
+                        <outlet property="resultLabel" destination="Zke-yn-mqn" id="xK9-nx-uju"/>
+                        <outlet property="weightTextField" destination="dYc-gm-KRE" id="OEW-La-2fs"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-112.21374045801527" y="108.45070422535211"/>
+        </scene>
+    </scenes>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

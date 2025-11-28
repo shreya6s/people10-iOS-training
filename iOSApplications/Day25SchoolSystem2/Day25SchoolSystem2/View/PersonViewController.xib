@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="24128" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24063"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="PersonViewController" customModule="Day25SchoolSystem2" customModuleProvider="target">
+            <connections>
+                <outlet property="ageLabel" destination="f2O-0b-taO" id="yf9-vq-GnU"/>
+                <outlet property="extraTitleLabel" destination="xT9-Q5-TgJ" id="Slu-BT-k9W"/>
+                <outlet property="extraValueLabel" destination="fah-OV-Vsy" id="DuE-kB-Mnt"/>
+                <outlet property="genderLabel" destination="uTk-Or-OeB" id="Z4o-nH-5uF"/>
+                <outlet property="headingLabel" destination="VZY-ZC-zQs" id="vY9-be-cIy"/>
+                <outlet property="nameLabel" destination="W8J-sn-voG" id="0aT-RG-TXp"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="equalCentering" alignment="center" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="9HH-Or-9ZN">
+                    <rect key="frame" x="10" y="138" width="373" height="235.33333333333337"/>
+                    <subviews>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Person Details" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="VZY-ZC-zQs">
+                            <rect key="frame" x="116.33333333333333" y="0.0" width="140.66666666666669" height="24"/>
+                            <fontDescription key="fontDescription" type="system" weight="heavy" pointSize="20"/>
+                            <color key="textColor" systemColor="secondaryLabelColor"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="BPh-04-sC3">
+                            <rect key="frame" x="20" y="64" width="333" height="20.333333333333329"/>
+                            <subviews>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Name:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ufH-ol-mLq">
+                                    <rect key="frame" x="0.0" y="0.0" width="80" height="20.333333333333332"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="80" id="Ujx-4g-ATw"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                    <color key="textColor" systemColor="secondaryLabelColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="W8J-sn-voG">
+                                    <rect key="frame" x="80" y="0.0" width="253" height="20.333333333333332"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                    <nil key="textColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                            </subviews>
+                        </stackView>
+                        <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="NTQ-4G-HGa">
+                            <rect key="frame" x="20" y="114.33333333333334" width="333" height="20.333333333333343"/>
+                            <subviews>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Age:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="d9J-Gt-iVq">
+                                    <rect key="frame" x="0.0" y="0.0" width="80" height="20.333333333333332"/>
+                                    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                    <color key="textColor" systemColor="secondaryLabelColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="f2O-0b-taO">
+                                    <rect key="frame" x="80" y="0.0" width="253" height="20.333333333333332"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                    <nil key="textColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                            </subviews>
+                        </stackView>
+                        <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="o7f-1N-V3J">
+                            <rect key="frame" x="20" y="164.66666666666669" width="333" height="20.333333333333343"/>
+                            <subviews>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Gender:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="572-Kb-L5k">
+                                    <rect key="frame" x="0.0" y="0.0" width="80" height="20.333333333333332"/>
+                                    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                    <color key="textColor" systemColor="secondaryLabelColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="uTk-Or-OeB">
+                                    <rect key="frame" x="80" y="0.0" width="253" height="20.333333333333332"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                    <nil key="textColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                            </subviews>
+                        </stackView>
+                        <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="3bF-Zc-cRc">
+                            <rect key="frame" x="20" y="215" width="333" height="20.333333333333343"/>
+                            <subviews>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="ID:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="xT9-Q5-TgJ">
+                                    <rect key="frame" x="0.0" y="0.0" width="80" height="20.333333333333332"/>
+                                    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                    <color key="textColor" systemColor="secondaryLabelColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fah-OV-Vsy">
+                                    <rect key="frame" x="80" y="0.0" width="253" height="20.333333333333332"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                    <nil key="textColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                            </subviews>
+                        </stackView>
+                    </subviews>
+                    <constraints>
+                        <constraint firstAttribute="trailing" secondItem="BPh-04-sC3" secondAttribute="trailing" constant="20" id="7JL-Uf-fb3"/>
+                        <constraint firstItem="572-Kb-L5k" firstAttribute="width" secondItem="ufH-ol-mLq" secondAttribute="width" id="CzP-S0-nY1"/>
+                        <constraint firstItem="d9J-Gt-iVq" firstAttribute="width" secondItem="ufH-ol-mLq" secondAttribute="width" id="GoW-jM-s8s"/>
+                        <constraint firstItem="NTQ-4G-HGa" firstAttribute="top" secondItem="BPh-04-sC3" secondAttribute="bottom" constant="30" id="Hgx-NS-4ZJ"/>
+                        <constraint firstItem="BPh-04-sC3" firstAttribute="top" secondItem="VZY-ZC-zQs" secondAttribute="bottom" constant="40" id="I86-WD-Om4"/>
+                        <constraint firstAttribute="trailing" secondItem="3bF-Zc-cRc" secondAttribute="trailing" constant="20" id="IA2-0t-acJ"/>
+                        <constraint firstItem="o7f-1N-V3J" firstAttribute="top" secondItem="NTQ-4G-HGa" secondAttribute="bottom" constant="30" id="QbY-mz-iEv"/>
+                        <constraint firstItem="NTQ-4G-HGa" firstAttribute="leading" secondItem="9HH-Or-9ZN" secondAttribute="leading" constant="20" id="YNi-2o-DjP"/>
+                        <constraint firstItem="3bF-Zc-cRc" firstAttribute="leading" secondItem="9HH-Or-9ZN" secondAttribute="leading" constant="20" id="aUb-O7-fYL"/>
+                        <constraint firstItem="o7f-1N-V3J" firstAttribute="leading" secondItem="9HH-Or-9ZN" secondAttribute="leading" constant="20" id="ciS-pZ-QmP"/>
+                        <constraint firstItem="3bF-Zc-cRc" firstAttribute="top" secondItem="o7f-1N-V3J" secondAttribute="bottom" constant="30" id="gb0-k3-QS2"/>
+                        <constraint firstAttribute="trailing" secondItem="o7f-1N-V3J" secondAttribute="trailing" constant="20" id="o0F-pe-qAY"/>
+                        <constraint firstItem="xT9-Q5-TgJ" firstAttribute="width" secondItem="ufH-ol-mLq" secondAttribute="width" id="uzM-uk-tfX"/>
+                        <constraint firstAttribute="trailing" secondItem="NTQ-4G-HGa" secondAttribute="trailing" constant="20" id="wOe-Yh-uD0"/>
+                        <constraint firstItem="BPh-04-sC3" firstAttribute="leading" secondItem="9HH-Or-9ZN" secondAttribute="leading" constant="20" id="zre-fV-nwf"/>
+                    </constraints>
+                </stackView>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
+            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="9HH-Or-9ZN" secondAttribute="trailing" constant="10" id="DKn-9X-XF7"/>
+                <constraint firstItem="9HH-Or-9ZN" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="10" id="N9F-ZI-xXG"/>
+                <constraint firstItem="9HH-Or-9ZN" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="20" id="POD-Ne-e1j"/>
+            </constraints>
+            <point key="canvasLocation" x="-112" y="108"/>
+        </view>
+    </objects>
+    <resources>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>
