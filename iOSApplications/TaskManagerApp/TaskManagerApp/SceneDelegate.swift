@@ -16,6 +16,21 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // Use this method to optionally configure and attach the UIWindow `window` to the provided UIWindowScene `scene`.
         // If using a storyboard, the `window` property will automatically be initialized and attached to the scene.
         // This delegate does not imply the connecting scene or session are new (see `application:configurationForConnectingSceneSession` instead).
+        let isLoggedIn = UserDefaults.standard.bool(forKey: "isLoggedIn")
+        let sb = UIStoryboard(name: "Main", bundle: nil)
+
+        if isLoggedIn {
+            let tabBarController = sb.instantiateViewController(withIdentifier: "MainTabBarController") as! UITabBarController
+
+                tabBarController.modalPresentationStyle = .fullScreen
+                window?.rootViewController = tabBarController
+        } else {
+            let mainVC = sb.instantiateViewController(withIdentifier: "MainViewController") as! MainViewController
+            window?.rootViewController = UINavigationController(rootViewController: mainVC)
+        }
+
+        window?.makeKeyAndVisible()
+
         guard let _ = (scene as? UIWindowScene) else { return }
     }
 

@@ -1,13 +1,14 @@
 import UIKit
 import FirebaseAuth
 
-class LoginViewController: UIViewController {
+class LoginViewController: BaseViewController {
 
     @IBOutlet weak var emailTextField: UITextField!
     @IBOutlet weak var passwordTextField: UITextField!
 
     @IBOutlet weak var emailErrorLabel: UILabel!
     @IBOutlet weak var passwordErrorLabel: UILabel!
+    
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -51,22 +52,35 @@ class LoginViewController: UIViewController {
         Auth.auth().signIn(withEmail: email, password: password) { result, error in
 
             if let error = error {
-                self.passwordErrorLabel.text = "⚠️ " + error.localizedDescription
+                let mapped = mapFirebaseError(error)
+                self.showAlert(mapped.rawValue)
                 return
             }
 
+            KeychainHelper.shared.save("email", value: email)
+            KeychainHelper.shared.save("password", value: password)
+            UserDefaults.standard.set(true, forKey: "isLoggedIn")
+
             self.goToHome()
+
         }
     }
-
-    func goToHome() {
+    
+    @IBAction func signUpTapped(_ sender: Any) {
         let sb = UIStoryboard(name: "Main", bundle: nil)
-        let vc = sb.instantiateViewController(withIdentifier: "HomeViewController") as! HomeViewController
-
-        let nav = UINavigationController(rootViewController: vc)
-        nav.modalPresentationStyle = .fullScreen
-        view.window?.rootViewController = nav
+        let registerVC = sb.instantiateViewController(withIdentifier: "RegisterViewController") as! RegisterViewController
+        
+        if var stack = navigationController?.viewControllers {
+               stack.removeLast()               // remove Login
+               stack.append(registerVC)         // add Register
+               navigationController?.setViewControllers(stack, animated: true)
+           }
     }
+    
+    override func onLastTextFieldReturn() {
+        loginTapped(UIButton())
+    }
+
 
     func trimmed(_ t: String?) -> String {
         return t?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
@@ -75,4 +89,11 @@ class LoginViewController: UIViewController {
     @IBAction func goToRegisterTapped(_ sender: Any) {
         navigationController?.popViewController(animated: true)
     }
+    
+    func showAlert(_ message: String) {
+        let alert = UIAlertController(title: "Error", message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        present(alert, animated: true)
+    }
+
 }

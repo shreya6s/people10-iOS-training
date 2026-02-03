@@ -2,7 +2,7 @@ import UIKit
 import FirebaseAuth
 import CoreData
 
-class RegisterViewController: UIViewController {
+class RegisterViewController: BaseViewController {
 
     // MARK: - Outlets
     @IBOutlet weak var usernameTextField: UITextField!
@@ -119,7 +119,8 @@ class RegisterViewController: UIViewController {
         Auth.auth().createUser(withEmail: email, password: password) { result, error in
 
             if let error = error {
-                self.emailErrorLabel.text = "⚠️ " + error.localizedDescription
+                let mapped = mapFirebaseError(error)
+                self.showAlert(mapped.rawValue)
                 return
             }
 
@@ -127,8 +128,24 @@ class RegisterViewController: UIViewController {
 
             self.saveUser(uid: uid)
 
+            KeychainHelper.shared.save("email", value: email)
+            KeychainHelper.shared.save("password", value: password)
+            UserDefaults.standard.set(true, forKey: "isLoggedIn")
+
             self.goToHome()
+
         }
+    }
+    
+    @IBAction func loginTapped(_ sender: Any) {
+        let sb = UIStoryboard(name: "Main", bundle: nil)
+        let loginVC = sb.instantiateViewController(withIdentifier: "LoginViewController") as! LoginViewController
+        
+        if var stack = navigationController?.viewControllers {
+               stack.removeLast()               // remove Login
+               stack.append(loginVC)         // add Register
+               navigationController?.setViewControllers(stack, animated: true)
+           }
     }
 
     func saveUser(uid: String) {
@@ -143,17 +160,19 @@ class RegisterViewController: UIViewController {
 
         try? context.save()
     }
-
-    func goToHome() {
-        let sb = UIStoryboard(name: "Main", bundle: nil)
-        let vc = sb.instantiateViewController(withIdentifier: "HomeViewController") as! HomeViewController
-
-        let nav = UINavigationController(rootViewController: vc)
-        nav.modalPresentationStyle = .fullScreen
-        view.window?.rootViewController = nav
+    
+    override func onLastTextFieldReturn() {
+        signUpTapped(UIButton())
     }
 
     func trimmed(_ t: String?) -> String {
         return t?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
     }
+    
+    func showAlert(_ message: String) {
+        let alert = UIAlertController(title: "Error", message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        present(alert, animated: true)
+    }
+
 }
